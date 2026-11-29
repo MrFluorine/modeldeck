@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+# Private data: invoice page images and per-model answers
+evals/ocr_data/
+evals/results/
+dist/
+build/
+# copy of evals/ left by a session move; same private data
+lfm-eval/
