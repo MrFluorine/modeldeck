@@ -47,3 +47,4 @@ check("calibration moves toward measured ratio", 0.30 < context.calibrate(0.30, 
 check("calibration ignores tiny prompts", context.calibrate(0.30, 50, 100, 0) == 0.30)
 os.unlink(img.name)
 print(f"\n{sum(ok)}/{len(ok)} passed")
+sys.exit(0 if all(ok) else 1)

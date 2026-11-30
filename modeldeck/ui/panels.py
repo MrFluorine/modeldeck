@@ -752,10 +752,23 @@ class EvalsPanel(QWidget):
         hint.setWordWrap(True)
         lay.addWidget(hint)
 
+    @staticmethod
+    def _python():
+        """The interpreter for the test scripts. Inside a packaged .exe, sys.executable is ModelDeck itself."""
+        if not getattr(sys, "frozen", False):
+            return sys.executable
+        import shutil
+        return shutil.which("python") or shutil.which("python3") or shutil.which("py")
+
     def _start(self, script, args):
         d = self.dir.text().strip()
         if not os.path.isfile(os.path.join(d, script)):
             self.console.appendPlainText(f"error: {script} not found in {d}")
+            return
+        py = self._python()
+        if not py:
+            self.console.appendPlainText("error: the tests are Python scripts. Install Python 3 (python.org) and "
+                                         "make sure 'python' is on PATH, then try again.")
             return
         import shlex
         self.proc = QProcess(self)
@@ -768,7 +781,7 @@ class EvalsPanel(QWidget):
         self.console.appendPlainText(f"\n$ python {' '.join(full)}\n")
         self.run_btn.setEnabled(False)
         self.stop_btn.setEnabled(True)
-        self.proc.start(sys.executable, ["-u"] + full)
+        self.proc.start(py, ["-u"] + full)
 
     def _run(self):
         base, api_model, label = self.context()

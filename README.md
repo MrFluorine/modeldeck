@@ -83,6 +83,18 @@ The first run creates `.venv/` and installs PySide6 and psutil (about 1 GB). To 
 `python -m venv .venv`, install with `.venv/bin/pip install -r requirements.txt`, then start with
 `.venv/bin/python -m modeldeck`.
 
+### Windows without Python: ModelDeck.exe
+
+Every push builds a standalone Windows version on GitHub Actions. To download it:
+
+1. Open the repository's **Actions** tab and pick the latest green **CI** run.
+2. Download **ModelDeck-windows** and unzip it.
+3. Run `ModelDeck\ModelDeck.exe`.
+
+The Evals tab still needs Python installed, because the tests are Python scripts. The same workflow also
+tests the app on Windows, macOS and Linux (`tests/ci_smoke.py`, which needs no model) and saves screenshots
+from each OS.
+
 ## Backends
 
 ModelDeck doesn't bundle any inference engine. Install the ones you want, and the **Model** tab will
@@ -150,6 +162,10 @@ tests/
   gui_demo.py         drives the real window off-screen and saves screenshots
   test_context.py     unit checks for trimming and memory (no model needed)
   memory_demo.py      live check: persona, memory recall in a new chat, trimming a long chat
+  ci_smoke.py         cross-platform check used by CI (no model needed)
+packaging/
+  modeldeck_launcher.py   entry point for the PyInstaller .exe build
+.github/workflows/ci.yml  tests on Windows/macOS/Linux, builds ModelDeck.exe
 ```
 
 Run the backend test with:
@@ -164,3 +180,8 @@ To add a backend, subclass `Backend` in `modeldeck/backends/`:
 - Add it to `BACKENDS`.
 
 Anything that serves `/v1/chat/completions` will work.
+
+## License
+
+ModelDeck is released under the [MIT License](LICENSE). Qt for Python (PySide6) is used under the LGPL.
+`evals/sherlock.txt` is a public-domain text from Project Gutenberg.
