@@ -180,3 +180,8 @@ To add a backend, subclass `Backend` in `modeldeck/backends/`:
 - Add it to `BACKENDS`.
 
 Anything that serves `/v1/chat/completions` will work.
+
+## License
+
+ModelDeck is released under the [MIT License](LICENSE). Qt for Python (PySide6) is used under the LGPL.
+`evals/sherlock.txt` is a public-domain text from Project Gutenberg.
